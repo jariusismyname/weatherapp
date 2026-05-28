@@ -1,0 +1,131 @@
+/* Reset and universal sizing box model */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Crucial: Keeps the card from touching mobile screen edges */
+}
+
+/* Main Container: The core of the responsiveness */
+.weather-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;         /* Spans full width on small screens */
+    max-width: 420px;    /* Stops growing past 420px on desktop */
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+/* Flex layout for search bar components */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+#city-input {
+    flex: 1; /* Makes the input expand to fill all remaining space */
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+#city-input:focus {
+    border-color: #764ba2;
+}
+
+#search-btn {
+    padding: 12px 20px;
+    background-color: #764ba2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+#search-btn:hover {
+    background-color: #5a3782;
+}
+
+/* Weather display UI typography styling */
+.weather-card {
+    animation: fadeIn 0.4s ease-out;
+}
+
+#city-name {
+    font-size: 1.5rem;
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.temp {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0.5rem 0;
+}
+
+.desc {
+    font-size: 1.1rem;
+    text-transform: capitalize;
+    color: #4a5568;
+    margin-bottom: 0.75rem;
+}
+
+.humidity {
+    font-size: 0.95rem;
+    color: #718096;
+}
+
+/* Error State styling */
+.error-card {
+    color: #e53e3e;
+    background: #fff5f5;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #fed7d7;
+    font-size: 0.95rem;
+}
+
+/* JavaScript Utility Class */
+.hidden {
+    display: none !important; /* Forces the element to disappear when JS triggers it */
+}
+
+/* Micro-responsive tweak for extremely tiny mobile screens */
+@media (max-width: 360px) {
+    .search-box {
+        flex-direction: column; /* Stacks input and button vertically if width is too narrow */
+    }
+    .temp {
+        font-size: 2.8rem;
+    }
+}
+
+/* Smooth entry animation for weather data load */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
